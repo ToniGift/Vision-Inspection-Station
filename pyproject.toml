@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vision-inspection-station"
+version = "0.1.0"
+description = "Simulated automotive bracket inspection with measurable results"
+requires-python = ">=3.11"
+dependencies = ["opencv-python-headless>=4.10,<5", "numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+vision-station = "vision_station.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
