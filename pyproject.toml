@@ -11,6 +11,7 @@ dependencies = ["opencv-python-headless>=4.10,<5", "numpy>=1.26,<3"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10"]
+controller = ["asyncua==2.1.0"]
 
 [project.scripts]
 vision-station = "vision_station.cli:main"
