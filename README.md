@@ -73,10 +73,3 @@ ERROR results, defect-localization mismatches and timing summaries.
 6. Package services with Docker Compose; document commissioning and recovery tests.
 
 See [the build plan](docs/BUILD_PLAN.md) and [the inspection specification](docs/INSPECTION_SPEC.md).
-
-## Relationship to SentinelOT
-
-This repository demonstrates vision inspection and equipment integration.
-SentinelOT remains a separate OT security and alarm-validation project. No
-SentinelOT files, credentials or runtime dependencies are required here.
-
