@@ -32,6 +32,21 @@ Find input images in `artifacts/demo/dataset/`, annotated images and per-inspect
 JSON records in `artifacts/demo/evaluation/inspections/`, and aggregate results in
 `artifacts/demo/evaluation/report.json`.
 
+## Operator history
+
+Generate a read-only HTML view from the controller journal:
+
+```powershell
+.venv\Scripts\python -m vision_station history `
+  --journal artifacts/controller-demo/requests.sqlite `
+  --output artifacts/controller-demo/history.html
+```
+
+The dashboard shows request IDs, timestamps, PASS/FAIL/ERROR results, reasons,
+missing positions, annotated-image links, station state, pending
+acknowledgements and journal-derived fault counts. It never acquires the
+controller lease or changes the journal. Use `--json` for machine-readable data.
+
 ```powershell
 # Inspect one saved image; returns exit code 0=PASS, 1=FAIL, 2=ERROR.
 .venv\Scripts\python -m vision_station inspect artifacts/demo/dataset/evaluation_12.png

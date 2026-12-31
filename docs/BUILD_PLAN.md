@@ -10,9 +10,9 @@ behavior with synthetic inputs, not accuracy on actual components.
 
 Continue with milestone 4 while physical validation is deferred:
 
-- [ ] Add a read-only inspection history with request ID, timestamp, decision and reason.
-- [ ] Show each inspection's annotated image, missing positions and timing.
-- [ ] Show station state, pending acknowledgement, communication faults and storage faults.
+- [x] Add a read-only inspection history with request ID, timestamp, decision and reason.
+- [x] Show each inspection's annotated image, missing positions and timing.
+- [x] Show station state, pending acknowledgement, communication faults and storage faults.
 - [ ] Define retention, capacity limits and storage-full behavior without losing request deduplication.
 - [ ] Verify that history survives restart and that the controller handshake remains the source of requests.
 
@@ -26,7 +26,7 @@ Outstanding validation and later milestones:
 - [ ] Package services and document commissioning, retention, recovery and a complete demonstration.
 
 Milestones below describe the scope and acceptance criteria. Real-camera and PLC
-integration remain unvalidated; a graphical operator screen is not implemented yet.
+integration remain unvalidated; the first read-only operator dashboard is implemented.
 
 ## 1. Saved-image inspection — implemented starter
 
@@ -71,8 +71,8 @@ software simulator; Siemens/PROFINET experience requires a separate hardware lab
 ## 4. Traceability and operator view
 
 The request journal now provides durable IDs, final results and image references
-for controller recovery. The read-only operator/history interface, retention and
-capacity management are still planned.
+for controller recovery. The read-only operator/history dashboard is implemented;
+retention and capacity management are still planned.
 
 Add SQLite inspection metadata with unique request IDs and image references.
 Provide a read-only result/history interface. Define retention and storage-full

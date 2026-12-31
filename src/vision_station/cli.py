@@ -15,6 +15,7 @@ from .inspection import POSITIONS, inspect
 from . import inspection
 from .acquisition import AcquisitionError, CameraSource, FileSource, acquire
 from .synthetic import generate_dataset
+from .history import dashboard_data, write_dashboard
 
 
 def inspect_source(source, output: Path, timeout: float = 5.0):
@@ -186,8 +187,22 @@ def main(argv=None):
     request.add_argument("--endpoint", default="opc.tcp://127.0.0.1:4840/vision-station/")
     request.add_argument("--request-id")
     request.add_argument("--timeout", type=positive_timeout, default=20)
+    history = sub.add_parser("history", help="Generate a read-only inspection history dashboard")
+    history.add_argument("--journal", type=Path, default=Path("artifacts/station/requests.sqlite"))
+    history.add_argument("--output", type=Path, default=Path("artifacts/history.html"))
+    history.add_argument("--limit", type=int, default=100)
+    history.add_argument("--decision", choices=("PASS", "FAIL", "ERROR"))
+    history.add_argument("--json", action="store_true", help="Print dashboard data instead of writing HTML")
     args = parser.parse_args(argv)
     try:
+        if args.command == "history":
+            if args.json:
+                print(json.dumps(dashboard_data(args.journal, args.limit, args.decision), indent=2))
+            else:
+                data = write_dashboard(args.journal, args.output, args.limit, args.decision)
+                print(f"Wrote read-only history dashboard to {args.output}")
+                print(json.dumps({key: data[key] for key in ("station_state", "counts", "pending_acknowledgements", "communication_faults", "storage_faults")}, indent=2))
+            return 0
         if args.command in ("controller-demo", "serve", "request"):
             import asyncio
             from . import opcua_station
